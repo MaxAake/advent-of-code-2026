@@ -19,13 +19,16 @@ func main() {
 		line := scanner.Text()
 		m[line] = m[line] + 1
     }
+	fmt.Println(time.Since(start))
 	keys := make([]string, 0, len(m))
     for k := range m {
         keys = append(keys, k)
     }
+	fmt.Println(time.Since(start))
 	slices.SortFunc(keys, func(a, b string) int {
 		return m[b] - m[a]
 	})
+	fmt.Println(time.Since(start))
 	var one, _ = strconv.Atoi(keys[0])
 	var two, _ = strconv.Atoi(keys[1])
 	var three, _ = strconv.Atoi(keys[2])
