@@ -77,7 +77,26 @@ func main() {
 	fmt.Println(coords["3"])
 	fmt.Print("coords of 2026: ")
 	fmt.Println(coords["2026"])
-	fmt.Println("from here the math is done by hand")
+	trueCoords := [2]int{0,0}
+	if (coords["1"][1] - coords["2"][1] == 18) {
+		trueCoords[0] = coords["2026"][1] + 47 - coords["1"][1]
+	} else if (coords["1"][0] - coords["2"][0] == 18) {
+		trueCoords[0] = coords["2026"][0] + 47 - coords["1"][0]
+	} else if (coords["1"][1] - coords["2"][1] == -18) {
+		trueCoords[0] = coords["1"][1] - coords["2026"][0] + 47
+	} else if (coords["1"][0] - coords["2"][0] == -18) {
+		trueCoords[0] = coords["1"][0] - coords["2026"][0] + 47
+	}
+	if (coords["1"][1] - coords["2"][1] == -29) {
+		trueCoords[1] = coords["2026"][1] + 30 - coords["1"][1]
+	} else if (coords["1"][0] - coords["2"][0] == -29) {
+		trueCoords[1] = coords["2026"][0] + 30 - coords["1"][0]
+	} else if (coords["1"][1] - coords["2"][1] == 29) {
+		trueCoords[1] = coords["1"][1] - coords["2026"][0] + 30
+	} else if (coords["1"][0] - coords["2"][0] == 29) {
+		trueCoords[1] = coords["1"][0] - coords["2026"][0] + 30
+	}
+	fmt.Println(trueCoords)
 	fmt.Println(time.Since((start)))
 }
 
